@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboardstyle.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h2>Mini Mailing System</h2>
+      <p class="welcome">
+        Hello {{ request.user.username }} |
+        <a href="{% url 'logout' %}">Logout</a>
+      </p>
+    </header>
+
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a href="{% url 'compose' %}" class="compose-btn">Compose</a>
+        <ul>
+          <li><a href="{% url 'inbox' %}">Inbox ({{ inbox_count }})</a></li>
+          <li><a href="{% url 'sent' %}">Sent</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        {% block content %}
+        <h3>Dashboard</h3>
+        <p>Welcome to your mailing system, {{ request.user.username }}!</p>
+        <p>
+          Check your inbox, compose a new mail, or browse folders using the
+          sidebar.
+        </p>
+        <!-- Connect Gmail Button -->
+        {% if not user.useroauthtoken %}
+        <a href="{% url 'gmail_login' %}" class="btn btn-primary">
+          Connect Gmail
+        </a>
+        {% else %}
+        <p>Gmail Connected ✅</p>
+        {% endif %} {% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

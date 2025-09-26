@@ -1,0 +1,27 @@
+{% extends "dashboard.html" %} {% block content %} {% load static %}
+
+<link rel="stylesheet" type="text/css" href="{% static 'css/mail.css' %}" />
+<h2>Sent Mail</h2>
+
+{% if emails %}
+<table class="mail-table">
+  <thead>
+    <tr>
+      <th>To</th>
+      <th>Subject</th>
+      <th>Sent At</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for mail in emails %}
+    <tr>
+      <td>{{ mail.recipient_email }}</td>
+      <td><a href="{% url 'read_email' mail.id %}">{{ mail.subject }}</a></td>
+      <td>{{ mail.timestamp|date:"M d, Y H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No mails in your Sent folder.</p>
+{% endif %} {% endblock %}

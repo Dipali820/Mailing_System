@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Content</title>
+  </head>
+  <body>
+    <h2>Mail Content</h2>
+    <table border="1" width="60%" cellpadding="10">
+      <tr>
+        <td>From User</td>
+        <td>{{ data.from_user }}</td>
+      </tr>
+      <tr>
+        <td>To User</td>
+        <td>{{ data.to_user }}</td>
+      </tr>
+      <tr>
+        <td>Subject</td>
+        <td>{{ data.subject }}</td>
+      </tr>
+      <tr>
+        <td>Content</td>
+        <td>{{ data.mail_content }}</td>
+      </tr>
+      <tr>
+        <td>DateTime</td>
+        <td>{{ data.date_time }}</td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

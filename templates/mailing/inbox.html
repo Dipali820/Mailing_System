@@ -1,0 +1,29 @@
+{% extends "dashboard.html" %} {% block content %} {% load static %}
+
+<link rel="stylesheet" type="text/css" href="{% static 'css/mail.css' %}" />
+<h2>Inbox {% if inbox_count %} ({{ inbox_count }} unread) {% endif %}</h2>
+
+{% if emails %}
+<table class="mail-table">
+  <thead>
+    <tr>
+      <th>From</th>
+      <th>Subject</th>
+      <th>Received At</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for mail in emails %}
+    <tr class="{% if not mail.is_read %}unread{% endif %}">
+      <td>{{ mail.sender.username }}</td>
+      <td><a href="{% url 'read_email' mail.id %}">{{ mail.subject }}</a></td>
+      <td>{{ mail.timestamp|date:"M d, Y H:i" }}</td>
+      <td>{% if mail.is_read %} ✅ Read {% else %} 📩 Unread {% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No mails in your Inbox.</p>
+{% endif %} {% endblock %}
